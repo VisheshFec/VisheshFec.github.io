@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vishesh Patidar – Portfolio</title>
+  <meta name="description" content="Vishesh Patidar, B.Tech student at IIT Kharagpur seeking product management and consulting internships.">
+  <meta property="og:title" content="Vishesh Patidar – Portfolio">
+  <meta property="og:description" content="B.Tech student at IIT Kharagpur seeking product management and consulting internships.">
+  <style>
+    /* STEP 2: the design. STEP 3: phone-friendly layout and polish. */
+
+    /* 1. Design tokens: change a color here and it changes everywhere */
+    :root {
+      --ink: #1B2230;      /* main text */
+      --muted: #5B6575;    /* secondary text */
+      --paper: #F6F8FA;    /* page background */
+      --line: #D5DBE3;    /* thin dividers */
+      --accent: #1F5F4A;   /* links and labels */
+      --tint: #E3EFEA;     /* soft highlight behind results */
+      --pad: clamp(1.25rem, 5vw, 4rem);   /* side spacing, grows with screen */
+    }
+
+    /* 2. Base: fonts, colors, spacing for the whole page */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }   /* menu links glide instead of jumping */
+    @media (prefers-reduced-motion: reduce) {   /* respect people who turn motion off */
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    h1, h3, #intro h2 { font-family: Georgia, "Times New Roman", serif; }
+    a { color: var(--accent); text-underline-offset: 0.2em; transition: color 0.15s; }
+    a:hover { color: var(--ink); }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    /* 3. Header: name on the left, menu on the right, stays on screen */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 2rem;
+      padding: 1rem var(--pad);
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+    nav a {
+      padding: 0.6rem 0;                 /* taller tap area for thumbs */
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--accent); text-decoration: underline; }
+
+    /* 4. Page width: keeps content in a comfortable centered column */
+    main, footer { max-width: 68rem; margin: 0 auto; padding: 0 var(--pad); }
+
+    /* 5. Sections: a thin line between each, section title as a small label */
+    section { padding: 2.5rem 0; border-top: 1px solid var(--line); }
+    section h2 { margin: 0 0 1rem; font-size: 1rem; font-weight: 600; color: var(--accent); }
+
+    /* 6. Intro: the big first impression */
+    #intro { border-top: 0; padding: 3rem 0 2.5rem; }
+    #intro h2 {
+      max-width: 24em;
+      margin: 0 0 1.5rem;
+      font-size: clamp(1.9rem, 5vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      text-wrap: balance;               /* evens out line lengths in the headline */
+      color: var(--ink);
+    }
+    #intro p { max-width: 38rem; color: var(--muted); }
+
+    /* Buttons (used in the intro) */
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+    .button {
+      display: inline-block;
+      padding: 0.75rem 1.25rem;
+      border: 2px solid var(--accent);
+      border-radius: 0.4rem;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .button:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .button.secondary { background: transparent; color: var(--accent); }
+    .button.secondary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* 7. Projects and experience: stacked entries, separated by lines */
+    article { margin: 0 0 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
+    article:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+    article h3 { margin: 0 0 0.5rem; font-size: 1.35rem; line-height: 1.3; }
+    article p { margin: 0.35rem 0; }
+    article strong { color: var(--accent); }
+    #projects article p:last-child {      /* the "Result" line gets a highlight */
+      margin-top: 0.9rem;
+      padding: 0.6rem 0.9rem;
+      background: var(--tint);
+      border-left: 3px solid var(--accent);
+    }
+    #experience article h3 + p,
+    #competitions article h3 + p,
+    #projects article h3 + p { margin: 0 0 0.75rem; color: var(--muted); }
+
+    /* 8. Lists */
+    ul { margin: 0.5rem 0; padding-left: 1.2rem; }
+    li { margin: 0.3rem 0; overflow-wrap: anywhere; }   /* long emails/links never push the page wider */
+    #contact ul { padding: 0; list-style: none; }
+
+    /* 9. Footer */
+    footer { padding-top: 1.5rem; padding-bottom: 2.5rem; color: var(--muted); border-top: 1px solid var(--line); }
+
+    /* 10. Wider screens (720px and up): sticky header, two-column sections, roomier spacing */
+    @media (min-width: 720px) {
+      header { position: sticky; top: 0; z-index: 10; }
+      html { scroll-padding-top: 4.5rem; }   /* anchor jumps stop below the sticky header */
+      section {
+        display: grid;
+        grid-template-columns: minmax(7rem, 11rem) 1fr;
+        column-gap: 2rem;
+        padding: 3.5rem 0;
+      }
+      section > * { grid-column: 2; }
+      section > h2 { grid-column: 1; grid-row: 1; }
+      #intro { display: block; padding: 4.5rem 0 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. HEADER -->
+  <header>
+    <h1>Vishesh Patidar</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#competitions">Cases</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 2. INTRO -->
+    <section id="intro">
+      <h2>I’m a B.Tech student at IIT Kharagpur looking for PM and consulting internships for Summer 2027.</h2>
+      <p>I launched 11 customer journeys as a PM intern at Acko, built investor-pitch financial models at RenewCred, and co-founded MasterBuild, a marketplace for construction workers.</p>
+      <p class="actions">
+        <a class="button" href="#contact">Get in touch</a>
+        <a class="button secondary" href="resume.pdf">Download my resume</a>
+      </p>
+    </section>
+
+    <!-- 3. ABOUT -->
+    <section id="about">
+      <h2>About</h2>
+      <p>I study Agricultural and Food Engineering at IIT Kharagpur and spend most of my time on product and strategy work. I’ve interned in product management at Acko, in the founder’s office at RenewCred, and in operations at Neon Ventures, where I evaluated early-stage startups.</p>
+      <p>Outside work, I do stand-up comedy (bronze in the General Championship standup against 22 halls) and play basketball, hockey and volleyball for my hall.</p>
+      <p><strong>Education:</strong> B.Tech (Hons.), Agricultural and Food Engineering, IIT Kharagpur, 2028 · CGPA 8.66 / 10</p>
+    </section>
+
+    <!-- 4. PROJECTS -->
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <article>
+        <h3>MasterBuild: a marketplace connecting construction workers with customers</h3>
+        <p>Startup · Apr 2026 – present · Kolkata</p>
+        <p><strong>My role:</strong> Co-founder, strategy and business.</p>
+        <p><strong>Problem:</strong> Construction workers and homeowners need a better way to find each other. I validated homeowners’ pain points through 15+ market interviews.</p>
+        <p><strong>What I did:</strong> Designed a Pre-Project Inspection model with two revenue streams (an inspection fee plus a 2% commission) and validated it with a unit economics model. Built the MVP with Lovable and drafted a go-to-market strategy targeting 2M+ households.</p>
+        <p><strong>Result:</strong> Aggregated 2,400+ laborers and 300+ contractors across Kolkata, using K-Means clustering on location and skill data to match them. Pitched to 6 investors and alumni and secured mentorship that shapes the product roadmap.</p>
+      </article>
+
+      <article>
+        <h3>AI-powered feature prioritization engine</h3>
+        <p>Personal project · Jun 2026</p>
+        <p><strong>My role:</strong> Built it end to end.</p>
+        <p><strong>Problem:</strong> Product teams have raw user sentiment but no clear, quantified way to decide what to fix first.</p>
+        <p><strong>What I did:</strong> Built a RICE-scoring layer in Python and scikit-learn, with a Streamlit and Plotly interface. Derived Reach (17–19% of users affected per aspect) from NLP sentiment scores, with Effort adjustable on a 1–5 scale.</p>
+        <p><strong>Result:</strong> Surfaced Service as the top-priority fix, with a RICE score of 9.36 against 8.07–8.97 for the other aspects.</p>
+      </article>
+    </section>
+
+    <!-- 5. CASE COMPETITIONS -->
+    <section id="competitions">
+      <h2>Case competitions</h2>
+
+      <article>
+        <h3>1st Runner-Up, Product Construct (Culture Circle)</h3>
+        <p>E-Cell IIT Madras · Jan 2026</p>
+        <ul>
+          <li>Ran a UX audit across checkout and tracking funnels, diagnosing a 35% spike in WISMO (“where is my order”) tickets and an 80% drop-off from search dead-ends.</li>
+          <li>Applied Jobs-to-be-Done across search-led and discovery-led cohorts and proposed trust and conversion levers, projecting a 0.5–1.5% lift in the North Star metric.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>National Finalist, Product Decode (Splitwise)</h3>
+        <p>PMTech, IIM Calcutta · Dec 2025</p>
+        <ul>
+          <li>Defined 5 core KPIs and ran a 6-area Hook Model teardown, diagnosing post-settlement disengagement as the core leak in the retention funnel.</li>
+          <li>Applied a Gradient Boost Regressor to engagement signals, quantifying a 72-hour critical drop-off window and projecting a 2x D30 retention uplift.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 6. EXPERIENCE -->
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <article>
+        <h3>Founder’s Office Intern, RenewCred</h3>
+        <p>Agritech, carbon markets · May – Jun 2026</p>
+        <ul>
+          <li>Built 5-year DCF models across 2 biochar projects (WACC 12%, growth 5%), projecting a 19Cr valuation and 75% IRR. Reported directly to the CEO, who used them in investor pitches.</li>
+          <li>Benchmarked 5 competitors in carbon markets and recommended ICVCM CCP approval as the key differentiator for the vertical.</li>
+          <li>Sized the market (TAM-SAM-SOM) with a SOM of ~$500M and mapped the ICP to shape go-to-market strategy.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Product Management Intern, Acko</h3>
+        <p>Roadside Assistance (RSA) · Jul – Nov 2025</p>
+        <ul>
+          <li>Created a Segment event taxonomy for RSA journeys, enabling accurate tracking of 50+ events and reducing critical integration errors by 30%.</li>
+          <li>Launched 11 WebEngage journeys across WhatsApp, push and RCS with 100% precision and a 95% delivery success rate.</li>
+          <li>Ran UAT and production testing, identifying edge cases and ensuring a smooth launch.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Operations Intern, Neon Ventures LLP</h3>
+        <p>Jan – Feb 2026</p>
+        <ul>
+          <li>Evaluated 60+ early-stage SaaS startups through GTM analysis, CAC payback and growth accounting, supporting 10+ Series A/B investments.</li>
+          <li>Applied cohort analysis to 200+ Airtable applications to assess sustainability, improving investment committee (IC) readiness and data accessibility by 40%.</li>
+          <li>Cut founder evaluation cycle time by 30% by coordinating workflows across research, product and investment (3 verticals).</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Sub-Head, Finance &amp; Economics Club, IIT Kharagpur</h3>
+        <p>Mar 2025 – Apr 2026</p>
+        <ul>
+          <li>Part of the core team that launched the FinStreet event: secured Fyers as title sponsor and managed budget and operations in Excel for 150+ finalists.</li>
+          <li>Partnered with the Finance &amp; Economics Club at IIT Guwahati and Aqua, coordinated through Notion, and curated 3 expert-led sessions.</li>
+          <li>Spearheaded equity research across 6+ sectors, combining macro indicators with company financials into data-driven investment theses.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Campus Affiliate, GameFest (Kshitij, IIT Kharagpur)</h3>
+        <p>Sep 2024 – Jun 2025</p>
+        <ul>
+          <li>Drove outreach with AI-assisted cold mailing and on-ground drives across 10+ colleges, bringing in 2,500+ external participants.</li>
+          <li>Live-streamed GameFest (COD, BGMI, Valorant) on OBS Studio for 600+ participants, with 100% on-time completion of 40+ matches.</li>
+          <li>Managed vendors for PC rentals and on-ground logistics, delivering a zero-downtime setup across concurrent tournaments.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 7. SKILLS -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li><strong>Product and strategy:</strong> GTM strategy, product roadmapping, ICP, PRDs, RICE, JTBD, Hook Model, UX auditing, guesstimates</li>
+        <li><strong>Finance and analysis:</strong> DCF modelling, market sizing, unit economics, cohort analysis, equity research</li>
+        <li><strong>Data and technical:</strong> SQL, Tableau, Google Analytics, Python (Pandas, scikit-learn, PyTorch), Streamlit, Plotly, MATLAB, LLMs, A/B testing, n8n</li>
+        <li><strong>Tools:</strong> Figma, Notion, Jira</li>
+      </ul>
+    </section>
+
+    <!-- 8. CONTACT -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>The best way to reach me is email.</p>
+      <ul>
+        <li><a href="mailto:vishesh.patidar2006@gmail.com">vishesh.patidar2006@gmail.com</a></li>
+        <!-- Add your LinkedIn here: <li><a href="https://www.linkedin.com/in/your-handle">LinkedIn</a></li> -->
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer>
+    <p><small>© 2026 Vishesh Patidar</small></p>
+  </footer>
+
+</body>
+</html>
